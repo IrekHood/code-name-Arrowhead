@@ -53,6 +53,7 @@ func _on_bow_spawn_arrow(arrow_to_spawn: Area2D, arrow_id) -> void:
 radius = 114.03947
 
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
+collision_layer = 4
 script = SubResource("GDScript_xx6xh")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

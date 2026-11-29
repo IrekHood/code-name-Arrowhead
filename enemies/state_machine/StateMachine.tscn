@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpppvyxherhkm"]
+
+[ext_resource type="Script" uid="uid://vr0funrx7wma" path="res://enemies/state_machine/state_machine.gd" id="1_2mb7m"]
+
+[node name="StateMachine" type="Node"]
+script = ExtResource("1_2mb7m")
