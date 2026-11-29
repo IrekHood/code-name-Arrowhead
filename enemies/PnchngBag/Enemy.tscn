@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cdtma6igqsv1d"]
+[gd_scene load_steps=17 format=3 uid="uid://cdtma6igqsv1d"]
 
 [ext_resource type="Script" uid="uid://jpjcjy2poxmt" path="res://enemies/PnchngBag/enemy.gd" id="1_wqf7u"]
 [ext_resource type="Texture2D" uid="uid://dcgkxfhhnlhsy" path="res://enemies/enemy.png" id="2_iikau"]
@@ -97,9 +97,11 @@ _data = {
 resource_local_to_scene = true
 radius = 45.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_wqf7u"]
+radius = 59.0
+
 [node name="StaticEnemy" type="CharacterBody2D" groups=["Entity"]]
 collision_layer = 8
-collision_mask = 9
 script = ExtResource("1_wqf7u")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -141,5 +143,12 @@ initial_state = NodePath("TotalIdle")
 
 [node name="TotalIdle" type="Node" parent="StateMachine"]
 script = ExtResource("4_mjcdx")
+
+[node name="SeparationArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SeparationArea"]
+shape = SubResource("CircleShape2D_wqf7u")
 
 [connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]

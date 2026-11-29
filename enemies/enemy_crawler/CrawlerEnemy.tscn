@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://cwy68n6esbokv"]
+[gd_scene load_steps=9 format=3 uid="uid://cwy68n6esbokv"]
 
 [ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_rkjfb"]
 [ext_resource type="Script" uid="uid://dgvypv8s1d5sh" path="res://enemies/enemy_crawler/crawler_enemy.gd" id="2_gut8r"]
 [ext_resource type="Script" uid="uid://brvabod7pgvjx" path="res://enemies/state_machine/states/following.gd" id="2_rkjfb"]
+[ext_resource type="Script" uid="uid://ce5px51fpdagk" path="res://enemies/state_machine/states/launchattack.gd" id="4_6g0nl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6g0nl"]
 resource_local_to_scene = true
@@ -13,7 +14,10 @@ resource_local_to_scene = true
 radius = 45.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t8qjv"]
-radius = 647.1978
+radius = 652.68
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hhrpm"]
+radius = 1355.4265
 
 [node name="CrawlerEnemy" instance=ExtResource("1_rkjfb")]
 script = ExtResource("2_gut8r")
@@ -28,6 +32,10 @@ debug_color = Color(0.98613375, 0, 0.3314768, 0.41960785)
 [node name="Following" type="Node" parent="StateMachine" index="1"]
 script = ExtResource("2_rkjfb")
 
+[node name="Launchattack" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("4_6g0nl")
+backup_speed = 300.0
+
 [node name="SensingArea" type="Area2D" parent="." index="8"]
 unique_name_in_owner = true
 collision_layer = 0
@@ -37,5 +45,14 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_t8qjv")
 debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
 
+[node name="FollowArea" type="Area2D" parent="." index="9"]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowArea" index="0"]
+shape = SubResource("CircleShape2D_hhrpm")
+debug_color = Color(0.13742623, 0.64637685, 1.92523e-07, 0)
+
 [connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]
-[connection signal="body_exited" from="SensingArea" to="." method="_on_sensing_area_body_exited"]
+[connection signal="body_exited" from="FollowArea" to="." method="_on_sensing_area_body_exited"]

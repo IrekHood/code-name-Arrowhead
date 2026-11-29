@@ -5,6 +5,8 @@ extends CharacterBody2D
 var player: Node2D
 
 const MAX_HEALTH = 100
+const SEPARATION_FORCE = 500.0
+
 
 var desired_velocity = Vector2.ZERO
 
@@ -44,7 +46,7 @@ func apply_movement(_delta: float):
 	velocity = desired_velocity
 	
 	velocity += (knockback_force * knockback_alpha) * knockback_dir
-	
+	velocity += _get_separation_velocity()
 	move_and_slide()
 
 func _check_health(hp):
@@ -54,3 +56,20 @@ func _check_health(hp):
 func _on_contact_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		body.hit()
+		
+
+func _get_separation_velocity() -> Vector2:
+	var push = Vector2.ZERO
+	for other in $SeparationArea.get_overlapping_bodies():
+		if other == self or not other is Enemy:
+			continue
+		var offset: Vector2 = global_position - other.global_position
+		var dist = offset.length()
+		if dist < 0.001:
+			# exactly on top of each other: pick a random direction
+			offset = Vector2.RIGHT.rotated(randf() * TAU)
+			dist = 1.0
+		var radius = $SeparationArea/CollisionShape2D.shape.radius
+		# stronger the closer they are
+		push += offset.normalized() * (1.0 - clampf(dist / radius, 0.0, 1.0))
+	return push * SEPARATION_FORCE

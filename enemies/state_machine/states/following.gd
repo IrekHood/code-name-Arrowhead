@@ -2,8 +2,10 @@
 class_name following
 extends State
 
+
 @export var speed = 200
-@export var attack_radius = 100
+@export var attack_radius = 400
+@export var attack_type = "launchattack"
 
 var nav: NavigationAgent2D
 
@@ -18,15 +20,14 @@ func update(_delta: float) -> void: pass
 
 func physics_update(delta: float) -> void:
 	if Vector2(actor.player.global_position - actor.global_position).length() <= attack_radius:
-		transitioned.emit("attack") # not yet implementeda
-	elif actor.target:d
+		transitioned.emit(attack_type)
+	elif actor.target:
 		nav.target_position = actor.target.global_position
 		var direction = Vector2(nav.get_next_path_position() - actor.global_position).normalized()
 		actor.desired_velocity = direction * speed
 		actor.apply_movement(delta)
 		
 	elif nav.is_navigation_finished():
-		print("jajs")
 		transitioned.emit("totalidle")
 	else:
 		var direction = Vector2(nav.get_next_path_position() - actor.global_position).normalized()
