@@ -7,6 +7,7 @@ var player: Node2D
 const MAX_HEALTH = 100
 const SEPARATION_FORCE = 500.0
 
+var damage = 1
 
 var desired_velocity = Vector2.ZERO
 
@@ -14,7 +15,7 @@ var knockbackable = true
 var wheight = 1
 var knockback_force: float
 var knockback_dir: Vector2
-@export var knockback_alpha = 0
+var knockback_alpha = 0
 
 var health = MAX_HEALTH:
 	set(value):
@@ -27,11 +28,11 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	state_machine.init(self)
 
-func hit(damage, instagator, strenght=100):
+func hit(dmg, instagator, strenght=100):
 	if $InvincibilityTimer.is_stopped():
 		$InvincibilityTimer.start()
 		$HitPlayer.play("flash_animation")
-		health -= damage
+		health -= dmg
 		
 		if knockbackable:
 			knockback_dir = instagator.global_position.direction_to(global_position)
@@ -55,7 +56,7 @@ func _check_health(hp):
 
 func _on_contact_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		body.hit()
+		body.hit(damage, self)
 		
 
 func _get_separation_velocity() -> Vector2:

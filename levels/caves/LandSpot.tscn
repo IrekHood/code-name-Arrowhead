@@ -47,3 +47,6 @@ position = Vector2(-32, 1760)
 
 [node name="CrawlerEnemy3" parent="." instance=ExtResource("2_ftdp7")]
 position = Vector2(2880, 704)
+
+[node name="Start" type="Marker2D" parent="."]
+position = Vector2(944, 456)

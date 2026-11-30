@@ -1,60 +1,39 @@
-[gd_scene load_steps=5 format=3 uid="uid://b32ye0wokcgwn"]
+[gd_scene load_steps=8 format=3 uid="uid://b32ye0wokcgwn"]
 
+[ext_resource type="Script" uid="uid://dcfa8qt3c60fr" path="res://player/player/player.gd" id="1_db4xj"]
 [ext_resource type="Texture2D" uid="uid://cqg7ut06101n6" path="res://player/player/player.png" id="1_xx6xh"]
 [ext_resource type="PackedScene" uid="uid://cg1xd55texwiv" path="res://player/bow/Bow.tscn" id="2_ir5ru"]
-
-[sub_resource type="GDScript" id="GDScript_xx6xh"]
-script/source = "extends CharacterBody2D
-
-
-const ACCELERATION = 6500.0
-const DECELERATION = 4000
-var MAX_SPEED =  1000
-
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed(\"toggle arrow UI\"):
-		Events.toggle_arrow_ui.emit()
-
-func _physics_process(delta: float) -> void:
-	_calc_input_velocity(delta)
-	
-	_bow_input_handeling()
-
-	move_and_slide()
-	
-	
-func _bow_input_handeling():
-	$bow.look_at(get_global_mouse_position())
-	
-	if Input.is_action_just_pressed(\"shoot\"):
-		$bow/Bow.start_draw()
-	
-	if Input.is_action_just_released(\"shoot\"):
-		$bow/Bow.end_draw()
-
-func _calc_input_velocity(delta: float):
-	var direction = Input.get_vector(\"LEFT\", \"RIGHT\", \"UP\", \"DOWN\")
-	if direction.is_zero_approx():
-		velocity = velocity.move_toward(Vector2(), DECELERATION * delta)
-	else:
-		velocity = velocity.move_toward(direction * MAX_SPEED, ACCELERATION * delta)
-
-
-func _on_bow_spawn_arrow(arrow_to_spawn: Area2D, arrow_id) -> void:
-	var container = get_tree().current_scene
-	container.add_child(arrow_to_spawn)
-	arrow_to_spawn.global_position = $bow/Bow.global_position
-	arrow_to_spawn.global_rotation = $bow/Bow.global_rotation
-	
-	arrow_to_spawn.assing_arrow(arrow_id)
-"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ir5ru"]
 radius = 114.03947
 
+[sub_resource type="Animation" id="Animation_n2htl"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_ct3vo"]
+resource_name = "knockback_track"
+length = 0.25
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:knockback_alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0),
+"points": PackedFloat32Array(1, 0, 0, 0, 0, 0, 0, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.25)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8s5d"]
+_data = {
+&"RESET": SubResource("Animation_n2htl"),
+&"knockback_track": SubResource("Animation_ct3vo")
+}
+
 [node name="Player" type="CharacterBody2D" groups=["Player"]]
 collision_layer = 4
-script = SubResource("GDScript_xx6xh")
+script = ExtResource("1_db4xj")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_xx6xh")
@@ -70,5 +49,14 @@ position_smoothing_enabled = true
 
 [node name="Bow" parent="bow" instance=ExtResource("2_ir5ru")]
 position = Vector2(173, 2)
+
+[node name="InvincibilityTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="KnockbackPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_h8s5d")
+}
 
 [connection signal="spawn_arrow" from="bow/Bow" to="." method="_on_bow_spawn_arrow"]
