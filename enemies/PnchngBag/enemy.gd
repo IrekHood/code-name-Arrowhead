@@ -29,6 +29,9 @@ func _ready() -> void:
 	state_machine.init(self)
 
 func hit(dmg, instagator, strenght=100):
+	apply_damage_and_knockback(dmg, instagator, strenght)
+			
+func apply_damage_and_knockback(dmg, instagator, strenght):
 	if $InvincibilityTimer.is_stopped():
 		$InvincibilityTimer.start()
 		$HitPlayer.play("flash_animation")
@@ -36,7 +39,7 @@ func hit(dmg, instagator, strenght=100):
 		
 		if knockbackable:
 			knockback_dir = instagator.global_position.direction_to(global_position)
-			apply_knockback(strenght)
+			apply_knockback(strenght)	
 
 func apply_knockback(force):
 	$KnockbackPlayer.play("knockback_track")

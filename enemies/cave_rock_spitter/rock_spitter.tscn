@@ -1,0 +1,79 @@
+[gd_scene load_steps=11 format=3 uid="uid://066lfxk76g2n"]
+
+[ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_atosa"]
+[ext_resource type="Script" uid="uid://bodrb75e2cdbp" path="res://enemies/cave_rock_spitter/rock_spitter.gd" id="2_qgh8n"]
+[ext_resource type="Script" uid="uid://brvabod7pgvjx" path="res://enemies/state_machine/states/following.gd" id="3_qfku7"]
+[ext_resource type="Script" uid="uid://b2ygb5feknhbs" path="res://enemies/state_machine/states/waitforduration.gd" id="4_qfku7"]
+[ext_resource type="Script" uid="uid://bs742fuix1k2q" path="res://enemies/state_machine/states/action.gd" id="5_vbxny"]
+
+[sub_resource type="Shader" id="Shader_atosa"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1);
+uniform vec4 color : source_color;
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV);
+	COLOR = mix(color, flash_color, flash_value);
+	COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wsfv1"]
+resource_local_to_scene = true
+shader = SubResource("Shader_atosa")
+shader_parameter/flash_color = Color(0.8595815, 0.8568081, 0.98085755, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.26507145, 0.28317985, 0.7804259, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wsfv1"]
+resource_local_to_scene = true
+radius = 59.03389
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b6ief"]
+resource_local_to_scene = true
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5kqff"]
+radius = 1100.0
+
+[node name="RockSpitter" instance=ExtResource("1_atosa")]
+script = ExtResource("2_qgh8n")
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_wsfv1")
+
+[node name="TargetCollision" parent="." index="1"]
+shape = SubResource("CircleShape2D_wsfv1")
+
+[node name="CollisionShape2D" parent="ContactArea" index="0"]
+shape = SubResource("CircleShape2D_b6ief")
+
+[node name="Following" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("3_qfku7")
+
+[node name="WaitForDuration" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("4_qfku7")
+next_state = &"shoot"
+
+[node name="Shoot" type="Node" parent="StateMachine" index="3"]
+script = ExtResource("5_vbxny")
+method_name = &"shoot"
+next_state = &"following"
+
+[node name="ShootLine" type="RayCast2D" parent="." index="9"]
+target_position = Vector2(1000, 0)
+collision_mask = 5
+collide_with_areas = true
+
+[node name="SensingArea" type="Area2D" parent="." index="10"]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_5kqff")
+debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
+
+[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]

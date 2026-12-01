@@ -14,10 +14,10 @@ position = Vector2(535, 289)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
+[node name="PlayerInterface" parent="HUD" instance=ExtResource("3_bnbiq")]
+
 [node name="ArrowSelection" parent="HUD" instance=ExtResource("3_1uhby")]
 visible = false
-
-[node name="PlayerInterface" parent="HUD" instance=ExtResource("3_bnbiq")]
 
 [node name="LevelHolder" type="Node2D" parent="."]
 

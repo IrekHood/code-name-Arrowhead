@@ -1,9 +1,30 @@
-[gd_scene load_steps=9 format=3 uid="uid://cwy68n6esbokv"]
+[gd_scene load_steps=10 format=3 uid="uid://cwy68n6esbokv"]
 
 [ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_rkjfb"]
 [ext_resource type="Script" uid="uid://dgvypv8s1d5sh" path="res://enemies/enemy_crawler/crawler_enemy.gd" id="2_gut8r"]
 [ext_resource type="Script" uid="uid://brvabod7pgvjx" path="res://enemies/state_machine/states/following.gd" id="2_rkjfb"]
 [ext_resource type="Script" uid="uid://ce5px51fpdagk" path="res://enemies/state_machine/states/launchattack.gd" id="4_6g0nl"]
+
+[sub_resource type="Shader" id="Shader_6g0nl"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1);
+uniform vec4 color : source_color;
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV);
+	COLOR = mix(color, flash_color, flash_value);
+	COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o0ooy"]
+resource_local_to_scene = true
+shader = SubResource("Shader_6g0nl")
+shader_parameter/flash_color = Color(1, 0.8217231, 0.7918184, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.67913747, 0, 0.29502362, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6g0nl"]
 resource_local_to_scene = true
@@ -16,11 +37,11 @@ radius = 45.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_t8qjv"]
 radius = 652.68
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_hhrpm"]
-radius = 1355.4265
-
 [node name="CrawlerEnemy" instance=ExtResource("1_rkjfb")]
 script = ExtResource("2_gut8r")
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_o0ooy")
 
 [node name="TargetCollision" parent="." index="1"]
 shape = SubResource("CircleShape2D_6g0nl")
@@ -45,14 +66,4 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_t8qjv")
 debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
 
-[node name="FollowArea" type="Area2D" parent="." index="9"]
-unique_name_in_owner = true
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="FollowArea" index="0"]
-shape = SubResource("CircleShape2D_hhrpm")
-debug_color = Color(0.13742623, 0.64637685, 1.92523e-07, 0)
-
 [connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]
-[connection signal="body_exited" from="FollowArea" to="." method="_on_sensing_area_body_exited"]
