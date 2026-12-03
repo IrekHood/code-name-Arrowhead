@@ -1,0 +1,94 @@
+[gd_scene load_steps=12 format=3 uid="uid://ujpxv1obysqd"]
+
+[ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_ombyc"]
+[ext_resource type="Script" uid="uid://diraig6xsucv5" path="res://enemies/cave_frog_guy/cave_frog_guy.gd" id="2_t8jfi"]
+[ext_resource type="Script" uid="uid://76k8nr0vd2vk" path="res://enemies/state_machine/states/hop.gd" id="3_y3dfy"]
+[ext_resource type="Script" uid="uid://bs742fuix1k2q" path="res://enemies/state_machine/states/action.gd" id="4_1mp6o"]
+
+[sub_resource type="Shader" id="Shader_1k3f7"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1);
+uniform vec4 color : source_color;
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV);
+	COLOR = mix(color, flash_color, flash_value);
+	COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yoiuu"]
+resource_local_to_scene = true
+shader = SubResource("Shader_1k3f7")
+shader_parameter/flash_color = Color(0.9821932, 0.5640216, 0.5992979, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.34397635, 0.58261126, 0.30913743, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r67sh"]
+resource_local_to_scene = true
+radius = 146.65
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kejx3"]
+resource_local_to_scene = true
+radius = 132.62
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cgudc"]
+resource_local_to_scene = true
+radius = 141.14
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yoiuu"]
+radius = 1500.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w5n6d"]
+radius = 546.45
+
+[node name="CaveFrogGuy" instance=ExtResource("1_ombyc")]
+script = ExtResource("2_t8jfi")
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_yoiuu")
+position = Vector2(13, -26)
+scale = Vector2(2.905, 2.905)
+
+[node name="TargetCollision" parent="." index="1"]
+shape = SubResource("CircleShape2D_r67sh")
+
+[node name="CollisionShape2D" parent="ContactArea" index="0"]
+shape = SubResource("CircleShape2D_kejx3")
+
+[node name="JumpAt" type="Node" parent="StateMachine" index="1"]
+script = ExtResource("3_y3dfy")
+telegraph_time = 0.65
+hop_time = 1.1
+hop_speed = 900.0
+next_state = &"action"
+min_speed = 60.0
+
+[node name="Action" type="Node" parent="StateMachine" index="2"]
+script = ExtResource("4_1mp6o")
+method_name = &"landing"
+next_state = &"jumpat"
+
+[node name="CollisionShape2D" parent="SeparationArea" index="0"]
+shape = SubResource("CircleShape2D_cgudc")
+
+[node name="SensingArea" type="Area2D" parent="." index="9"]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_yoiuu")
+debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
+
+[node name="landShockwaveArea" type="Area2D" parent="." index="10"]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="landShockwaveArea" index="0"]
+shape = SubResource("CircleShape2D_w5n6d")
+debug_color = Color(0.42428052, 0.28646034, 0.09534492, 0.41960785)
+
+[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]

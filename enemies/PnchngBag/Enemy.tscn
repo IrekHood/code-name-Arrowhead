@@ -102,6 +102,7 @@ resource_local_to_scene = true
 radius = 45.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wqf7u"]
+resource_local_to_scene = true
 radius = 59.0
 
 [node name="StaticEnemy" type="CharacterBody2D" groups=["Entity"]]

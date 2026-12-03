@@ -9,7 +9,6 @@ extends State
 var time_left := 0.0
 
 func enter() -> void:
-	print("jej")
 	time_left = length
 	actor.desired_velocity = Vector2.ZERO
 
