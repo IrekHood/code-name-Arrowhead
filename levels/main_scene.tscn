@@ -9,9 +9,6 @@
 [node name="MainScene" type="Node2D"]
 script = ExtResource("1_1uhby")
 
-[node name="Player" parent="." instance=ExtResource("2_ps8db")]
-position = Vector2(535, 289)
-
 [node name="HUD" type="CanvasLayer" parent="."]
 
 [node name="PlayerInterface" parent="HUD" instance=ExtResource("3_bnbiq")]
@@ -23,3 +20,6 @@ visible = false
 
 [node name="LandSpot" parent="LevelHolder" instance=ExtResource("3_n6n52")]
 position = Vector2(-368, -163)
+
+[node name="Player" parent="." instance=ExtResource("2_ps8db")]
+position = Vector2(-1320, 184)

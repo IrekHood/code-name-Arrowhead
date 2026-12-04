@@ -78,7 +78,7 @@ length = 0.001
 
 [sub_resource type="Animation" id="Animation_ct3vo"]
 resource_name = "knockback_track"
-length = 0.7
+length = 0.4
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -86,9 +86,9 @@ tracks/0/path = NodePath(".:knockback_alpha")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"handle_modes": PackedInt32Array(2, 2, 2),
-"points": PackedFloat32Array(0, 0, -1.420019, 0, 1.0664729, 0.9875123, -0.183, -0.013, 0.16632082, 0.01181514, -0.007402599, -0.12222223, 0, 0, 0),
-"times": PackedFloat32Array(0, 0.16666667, 0.5)
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.183, -0.013, 0.16632082, 0.01181514, 0, -0.12222223, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.4)
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_h8s5d"]
@@ -119,7 +119,6 @@ shape = SubResource("CircleShape2D_lqvup")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 unique_name_in_owner = true
-debug_enabled = true
 
 [node name="InvincibilityTimer" type="Timer" parent="."]
 wait_time = 0.2

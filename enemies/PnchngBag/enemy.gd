@@ -4,20 +4,21 @@ extends CharacterBody2D
 @onready var state_machine: StateMachine = $StateMachine
 var player: Node2D
 
-const MAX_HEALTH = 100
+@export var MAX_HEALTH = 50
 const SEPARATION_FORCE = 500.0
 
-var damage = 1
+@export var damage = 1
 
 var desired_velocity = Vector2.ZERO
 
 var knockbackable = true
-var wheight = 1
+var wheight = 0.7
 var knockback_force: float
 var knockback_dir: Vector2
 var knockback_alpha = 0
+@export var knockback_strenght = 200
 
-var health = MAX_HEALTH:
+@onready var health = MAX_HEALTH:
 	set(value):
 		_check_health(value)
 		health = value
@@ -28,7 +29,7 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("Player")
 	state_machine.init(self)
 
-func hit(dmg, instagator, strenght=100):
+func hit(dmg, instagator, strenght=200):
 	apply_damage_and_knockback(dmg, instagator, strenght)
 			
 func apply_damage_and_knockback(dmg, instagator, strenght):
@@ -59,7 +60,7 @@ func _check_health(hp):
 
 func _on_contact_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
-		body.hit(damage, self)
+		body.hit(damage, self, knockback_strenght)
 		
 
 func _get_separation_velocity() -> Vector2:

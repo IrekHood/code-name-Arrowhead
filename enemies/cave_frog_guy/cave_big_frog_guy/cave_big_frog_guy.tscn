@@ -44,8 +44,10 @@ radius = 1500.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5n6d"]
 radius = 546.45
 
-[node name="CaveFrogGuy" instance=ExtResource("1_ombyc")]
+[node name="CaveBigFrogGuy" instance=ExtResource("1_ombyc")]
 script = ExtResource("2_t8jfi")
+landing_knockback_strenght = 300
+MAX_HEALTH = 30
 
 [node name="Sprite2D" parent="." index="0"]
 material = SubResource("ShaderMaterial_yoiuu")

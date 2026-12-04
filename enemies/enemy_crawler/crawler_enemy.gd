@@ -11,7 +11,7 @@ func _on_sensing_area_body_entered(body: Node2D) -> void:
 		target = body
 
 
-func hit(dmg, instagator, strenght=100):
+func hit(dmg, instagator, strenght=200):
 	apply_damage_and_knockback(dmg, instagator, strenght)
 	
 	if not target and $StateMachine.current_state.name != "Following":

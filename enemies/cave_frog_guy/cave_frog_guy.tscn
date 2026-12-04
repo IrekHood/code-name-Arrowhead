@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://daar65ibeunki"]
+[gd_scene load_steps=12 format=3 uid="uid://daar65ibeunki"]
 
 [ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_sr5ep"]
 [ext_resource type="Script" uid="uid://diraig6xsucv5" path="res://enemies/cave_frog_guy/cave_frog_guy.gd" id="2_yoiuu"]
@@ -34,6 +34,10 @@ radius = 59.03389
 resource_local_to_scene = true
 radius = 45.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_mevd1"]
+resource_local_to_scene = true
+radius = 59.0
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_yoiuu"]
 radius = 1100.0
 
@@ -42,6 +46,7 @@ radius = 196.00255
 
 [node name="CaveFrogGuy" instance=ExtResource("1_sr5ep")]
 script = ExtResource("2_yoiuu")
+landing_knockback_strenght = 240
 
 [node name="Sprite2D" parent="." index="0"]
 material = SubResource("ShaderMaterial_yoiuu")
@@ -64,6 +69,9 @@ min_speed = 60.0
 script = ExtResource("4_r67sh")
 method_name = &"landing"
 next_state = &"jumpat"
+
+[node name="CollisionShape2D" parent="SeparationArea" index="0"]
+shape = SubResource("CircleShape2D_mevd1")
 
 [node name="SensingArea" type="Area2D" parent="." index="9"]
 unique_name_in_owner = true
