@@ -4,6 +4,7 @@ extends Enemy
 var target: CharacterBody2D
 
 var shoot_distance := 1000
+@onready var bullets = $Bullets.get_children()
 
 func _on_sensing_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
@@ -31,4 +32,11 @@ func _physics_process(_delta: float) -> void:
 			$StateMachine.change_state.call_deferred(&"WaitForDuration")
 		
 func shoot():
-	print("pif")
+	var dir = Vector2(player.global_position - global_position).normalized()
+	for bullet:RockProjectile in bullets:
+		if not bullet.active:
+			bullet.dir = dir
+			bullet.global_position = global_position
+			bullet.active = true
+			break
+	

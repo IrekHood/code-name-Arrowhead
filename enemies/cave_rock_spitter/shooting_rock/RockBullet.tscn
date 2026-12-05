@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://yflje7slvjr2"]
+
+[ext_resource type="Texture2D" uid="uid://dcgkxfhhnlhsy" path="res://enemies/enemy.png" id="1_71af6"]
+[ext_resource type="Script" uid="uid://cm8dfkabbuirw" path="res://enemies/cave_rock_spitter/shooting_rock/rock_bullet.gd" id="1_k7uui"]
+[ext_resource type="Shader" uid="uid://dsd6jwg22qfcu" path="res://color_temp.gdshader" id="1_pkucb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k7uui"]
+shader = ExtResource("1_pkucb")
+shader_parameter/flash_color = Color(0, 0, 0, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.563665, 0.42311338, 0, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pkucb"]
+radius = 23.0
+
+[node name="RockBullet" type="Area2D"]
+top_level = true
+collision_layer = 2
+collision_mask = 5
+monitoring = false
+script = ExtResource("1_k7uui")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_k7uui")
+position = Vector2(2, -4)
+scale = Vector2(0.474, 0.474)
+texture = ExtResource("1_71af6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pkucb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
