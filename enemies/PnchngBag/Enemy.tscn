@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://cdtma6igqsv1d"]
+[gd_scene load_steps=19 format=3 uid="uid://cdtma6igqsv1d"]
 
 [ext_resource type="Script" uid="uid://jpjcjy2poxmt" path="res://enemies/PnchngBag/enemy.gd" id="1_wqf7u"]
 [ext_resource type="Texture2D" uid="uid://dcgkxfhhnlhsy" path="res://enemies/enemy.png" id="2_iikau"]
 [ext_resource type="PackedScene" uid="uid://cpppvyxherhkm" path="res://enemies/state_machine/StateMachine.tscn" id="3_wcr6y"]
 [ext_resource type="Script" uid="uid://bkfct1ao4ccsc" path="res://enemies/state_machine/states/totalidle.gd" id="4_mjcdx"]
+[ext_resource type="Script" uid="uid://bs742fuix1k2q" path="res://enemies/state_machine/states/action.gd" id="5_iikau"]
 
 [sub_resource type="Shader" id="Shader_wqf7u"]
 resource_local_to_scene = true
@@ -105,6 +106,10 @@ radius = 45.0
 resource_local_to_scene = true
 radius = 59.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_iikau"]
+resource_local_to_scene = true
+radius = 900.0
+
 [node name="StaticEnemy" type="CharacterBody2D" groups=["Entity"]]
 collision_layer = 8
 script = ExtResource("1_wqf7u")
@@ -148,6 +153,10 @@ initial_state = NodePath("TotalIdle")
 [node name="TotalIdle" type="Node" parent="StateMachine"]
 script = ExtResource("4_mjcdx")
 
+[node name="Aggro" type="Node" parent="StateMachine"]
+script = ExtResource("5_iikau")
+method_name = &"aggro"
+
 [node name="SeparationArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 8
@@ -155,4 +164,14 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SeparationArea"]
 shape = SubResource("CircleShape2D_wqf7u")
 
+[node name="SensingArea" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea"]
+shape = SubResource("CircleShape2D_iikau")
+debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
+
 [connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]
+[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]

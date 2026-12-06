@@ -40,7 +40,8 @@ radius = 45.0
 resource_local_to_scene = true
 radius = 59.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5kqff"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_lefip"]
+resource_local_to_scene = true
 radius = 1100.0
 
 [node name="RockSpitter" instance=ExtResource("1_atosa")]
@@ -67,6 +68,9 @@ script = ExtResource("5_vbxny")
 method_name = &"shoot"
 next_state = &"following"
 
+[node name="Aggro" parent="StateMachine" index="4"]
+next_state = &"following"
+
 [node name="CollisionShape2D" parent="SeparationArea" index="0"]
 shape = SubResource("CircleShape2D_bv8fn")
 
@@ -75,16 +79,7 @@ target_position = Vector2(1000, 0)
 collision_mask = 5
 collide_with_areas = true
 
-[node name="SensingArea" type="Area2D" parent="." index="10"]
-unique_name_in_owner = true
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea" index="0"]
-shape = SubResource("CircleShape2D_5kqff")
-debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
-
-[node name="Bullets" type="Node2D" parent="." index="11"]
+[node name="Bullets" type="Node2D" parent="." index="10"]
 
 [node name="RockBullet" parent="Bullets" index="0" instance=ExtResource("6_lefip")]
 
@@ -96,4 +91,5 @@ debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
 
 [node name="RockBullet5" parent="Bullets" index="4" instance=ExtResource("6_lefip")]
 
-[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]
+[node name="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_lefip")

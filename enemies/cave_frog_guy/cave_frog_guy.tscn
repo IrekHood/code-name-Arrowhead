@@ -38,11 +38,12 @@ radius = 45.0
 resource_local_to_scene = true
 radius = 59.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_yoiuu"]
-radius = 1100.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_w5n6d"]
 radius = 196.00255
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fhl0a"]
+resource_local_to_scene = true
+radius = 1024.0
 
 [node name="CaveFrogGuy" instance=ExtResource("1_sr5ep")]
 script = ExtResource("2_yoiuu")
@@ -70,19 +71,13 @@ script = ExtResource("4_r67sh")
 method_name = &"landing"
 next_state = &"jumpat"
 
+[node name="Aggro" parent="StateMachine" index="3"]
+next_state = &"jumpat"
+
 [node name="CollisionShape2D" parent="SeparationArea" index="0"]
 shape = SubResource("CircleShape2D_mevd1")
 
-[node name="SensingArea" type="Area2D" parent="." index="9"]
-unique_name_in_owner = true
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea" index="0"]
-shape = SubResource("CircleShape2D_yoiuu")
-debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
-
-[node name="landShockwaveArea" type="Area2D" parent="." index="10"]
+[node name="landShockwaveArea" type="Area2D" parent="." index="9"]
 collision_layer = 0
 collision_mask = 4
 
@@ -90,4 +85,5 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_w5n6d")
 debug_color = Color(0.42428052, 0.28646034, 0.09534492, 0.41960785)
 
-[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]
+[node name="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_fhl0a")

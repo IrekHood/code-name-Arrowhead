@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cwy68n6esbokv"]
+[gd_scene load_steps=10 format=3 uid="uid://cwy68n6esbokv"]
 
 [ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_rkjfb"]
 [ext_resource type="Script" uid="uid://dgvypv8s1d5sh" path="res://enemies/enemy_crawler/crawler_enemy.gd" id="2_gut8r"]
@@ -34,9 +34,6 @@ radius = 51.009804
 resource_local_to_scene = true
 radius = 45.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_t8qjv"]
-radius = 652.68
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_hhrpm"]
 resource_local_to_scene = true
 radius = 59.0
@@ -62,16 +59,8 @@ script = ExtResource("2_rkjfb")
 script = ExtResource("4_6g0nl")
 backup_speed = 300.0
 
-[node name="SensingArea" type="Area2D" parent="." index="8"]
-unique_name_in_owner = true
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea" index="0"]
-shape = SubResource("CircleShape2D_t8qjv")
-debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
+[node name="Aggro" parent="StateMachine" index="3"]
+next_state = &"following"
 
 [node name="CollisionShape2D" parent="SeparationArea" index="0"]
 shape = SubResource("CircleShape2D_hhrpm")
-
-[connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]

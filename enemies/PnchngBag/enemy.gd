@@ -23,15 +23,31 @@ var knockback_alpha = 0
 		_check_health(value)
 		health = value
 
+var target: CharacterBody2D
 
 func _ready() -> void:
 	# gets reference to player and inicialises the state machine
 	player = get_tree().get_first_node_in_group("Player")
 	state_machine.init(self)
 
+func set_target(trg):
+		$NavigationAgent2D.target_position = trg.global_position
+		$StateMachine.change_state.call_deferred(&"aggro")
+		target = trg
+
 func hit(dmg, instagator, strenght=200):
 	apply_damage_and_knockback(dmg, instagator, strenght)
-			
+	
+	if not target:
+		set_target(player)
+		
+func _physics_process(delta: float) -> void:
+	for body in %SensingArea.get_overlapping_bodies():
+		if not target and body.is_in_group("Player") and not Globals.has_obstacle(self, global_position, player.global_position, 1):
+			set_target(body)
+	
+	_enemy_process(delta)
+	
 func apply_damage_and_knockback(dmg, instagator, strenght):
 	if $InvincibilityTimer.is_stopped():
 		$InvincibilityTimer.start()
@@ -77,3 +93,10 @@ func _get_separation_velocity() -> Vector2:
 		# stronger the closer they are
 		push += offset.normalized() * (1.0 - clampf(dist / radius, 0.0, 1.0))
 	return push * SEPARATION_FORCE
+
+func aggro():
+	pass
+
+# Override in subclasses
+func _enemy_process(_delta: float) -> void:
+	pass
