@@ -1,10 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://b4n7typ40ce4x"]
+[gd_scene load_steps=8 format=3 uid="uid://b4n7typ40ce4x"]
 
 [ext_resource type="PackedScene" uid="uid://cwy68n6esbokv" path="res://enemies/enemy_crawler/CrawlerEnemy.tscn" id="2_ftdp7"]
 [ext_resource type="PackedScene" uid="uid://coovo8js20pq1" path="res://enemies/PatrolArea.tscn" id="3_mn5gw"]
 [ext_resource type="PackedScene" uid="uid://daar65ibeunki" path="res://enemies/cave_frog_guy/cave_frog_guy.tscn" id="4_xe41h"]
 [ext_resource type="PackedScene" uid="uid://066lfxk76g2n" path="res://enemies/cave_rock_spitter/rock_spitter.tscn" id="5_mlecw"]
 [ext_resource type="PackedScene" uid="uid://ujpxv1obysqd" path="res://enemies/cave_frog_guy/cave_big_frog_guy/cave_big_frog_guy.tscn" id="5_mn5gw"]
+[ext_resource type="PackedScene" uid="uid://fcgwvvlfuxa2" path="res://enemies/cave_pillar_maker/pillar_maker.tscn" id="6_mlecw"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_qmc3m"]
 vertices = PackedVector2Array(2920.4766, 2078.2422, 6239.8203, 3616.2813, 5089.8906, 3357.7969, 4537.5313, 3175.2422, 14490.969, 10066.461, 12898.828, 11091.07, 11600, 10573.156, 11646.922, 10464.844, 14167.773, 7962.8984, 14290.078, 7942.6406, 15357.172, 8322.648, -2414.1328, 1763.7188, -1541.2188, 1781.4688, -1199.5938, 2712.8281, -1799.8438, 2401.7188, -2244.7969, 2122.0313, 14916.109, 6771.3438, 14256.117, 6883.1016, 13394.883, 4350.3203, 13169.906, 5247.3125, 11773.219, 4661.172, 11972.273, 5313.4766, -2959.8828, 2476.539, -2484.711, 2397.3594, -2862.4922, 3021.3594, -3253.8203, 3082.7813, 10159.328, 5830.2734, 11109.3125, 6020.1563, -2736.1016, 4272.383, -2748.8984, 3558.7266, 4299.25, 5077.242, 5957.7188, 4164.797, 5813.3125, 4414.6484, 2394.9375, 7027.2734, 3314, 8911.141, 1576.6328, 9407.023, 1085.9922, 6474.9063, 1100.1406, 6090.4766, 2935.3203, 5245.797, 3245.6172, 4526.078, 3762.4297, 4843.8125, 3205.0781, 5889.711, -5127.0938, 6657.4063, -4602.703, 6087.1406, -3837.6172, 7006.797, -3701.9219, 8257.531, -2429.6563, 6794.797, -2968.0234, 6243.1484, -2308.5313, 6386.289, 2503.711, 4049.7422, 2167.8438, 4790.383, 4966.211, 6752.9297, 10603.383, 10341.617, 10827.391, 11075.781, 9167.32, 10259.039, 9639.391, 9898.57, 8771.953, 9166.18, 9276.883, 9014.633, 9562.641, 7664.5234, 9122.742, 7755.422, 9623.32, 6774.7734, 9647.273, 7566.2734, -2162.6094, 3073.3984, -870.2969, 3186.6797, -2292.0938, 4787.672, -2999.539, 5548.5938, 12090.391, 5654.8125, 13019.344, 5690.297, 13858.203, 6948.6016, 10726.602, 9849.617, 11179.406, 6126.6875, 9984.453, 9519.273, 9886.844, 8871.461, 9735.602, 7593.2734, -457.79688, 6578.25, -730.7031, 7054.961, -3768.7188, 5143.1563, -365.20313, 2136.25, -752.53125, 1711.8281, -582.1094, 1377.1875, -79.8125, 1413.9531, 220.78125, 2084.711, -49.226563, 990.8672, -607.03125, 354.47656, -656.9531, -24.890625, -274.10938, -289.5, 489.14063, -287.3828, 737.77344, -63.421875, 735.6719, 296.34375, 208.63281, 975.7031, -50.320313, 4087.1875, -23.898438, 4879.7266, -700.6719, 5569.8438, -1668.8672, 5596.367)
@@ -71,7 +72,7 @@ polygon = PackedVector2Array(7468.982, 4023.0132, 7999.4927, 3588.579, 8755.574,
 [node name="Entities" type="Node2D" parent="."]
 
 [node name="CrawlerEnemy" parent="Entities" instance=ExtResource("2_ftdp7")]
-position = Vector2(-354.27002, 1748.9769)
+position = Vector2(-9491.941, 1329.4574)
 
 [node name="CrawlerEnemy2" parent="Entities" instance=ExtResource("2_ftdp7")]
 position = Vector2(-1460.231, 3345.4692)
@@ -131,6 +132,9 @@ position = Vector2(12190.424, 5108.66)
 
 [node name="RockSpitter5" parent="Entities" instance=ExtResource("5_mlecw")]
 position = Vector2(9167.614, 8287.167)
+
+[node name="PillarMaker" parent="Entities" instance=ExtResource("6_mlecw")]
+position = Vector2(-331.47363, 1740.2721)
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
 position = Vector2(2.33255, 0)

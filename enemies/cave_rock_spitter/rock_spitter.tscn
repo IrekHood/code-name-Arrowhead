@@ -58,6 +58,7 @@ shape = SubResource("CircleShape2D_b6ief")
 
 [node name="Following" type="Node" parent="StateMachine" index="1"]
 script = ExtResource("3_qfku7")
+attack_type = "WaitForDuration"
 
 [node name="WaitForDuration" type="Node" parent="StateMachine" index="2"]
 script = ExtResource("4_qfku7")

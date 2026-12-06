@@ -1,0 +1,65 @@
+[gd_scene load_steps=9 format=3 uid="uid://cp6e07woqehw5"]
+
+[ext_resource type="Script" uid="uid://rusmjwvx3b5j" path="res://enemies/cave_pillar_maker/pillar.gd" id="1_n1e7c"]
+[ext_resource type="Shader" uid="uid://dsd6jwg22qfcu" path="res://color_temp.gdshader" id="1_nsy7m"]
+[ext_resource type="Texture2D" uid="uid://dcgkxfhhnlhsy" path="res://enemies/enemy.png" id="2_n1e7c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xkouc"]
+shader = ExtResource("1_nsy7m")
+shader_parameter/flash_color = Color(0, 0, 0, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.27507395, 0.17184514, 0.07435129, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yc0ri"]
+radius = 44.011364
+
+[sub_resource type="Animation" id="Animation_xkouc"]
+resource_name = "grow"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.50000006, 1.1008538, 1.5),
+"transitions": PackedFloat32Array(0.6372803, 3.9999933, 0.8705506, 0.8705506, 0.6372803),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1.3, 1.3), Vector2(1, 1), Vector2(1, 1), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yc0ri"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ngcq1"]
+_data = {
+&"RESET": SubResource("Animation_yc0ri"),
+&"grow": SubResource("Animation_xkouc")
+}
+
+[node name="Pillar" type="Area2D"]
+scale = Vector2(1e-05, 1e-05)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_n1e7c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_xkouc")
+position = Vector2(5, -8)
+texture = ExtResource("2_n1e7c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_yc0ri")
+
+[node name="GrowthPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ngcq1")
+}
+
+[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="."]
+radius = 44.01
+carve_navigation_mesh = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="animation_finished" from="GrowthPlayer" to="." method="_on_growth_player_animation_finished"]

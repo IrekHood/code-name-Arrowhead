@@ -76,8 +76,11 @@ func apply_movement(_delta: float):
 	velocity = desired_velocity
 	
 	velocity += (knockback_force * knockback_alpha) * knockback_dir
-	velocity += _get_separation_velocity()
+	velocity += _get_separation_velocity() 
+	look_at(%NavigationAgent2D.get_next_path_position())
+	
 	move_and_slide()
+
 
 func _check_health(hp):
 	if hp <= 0:

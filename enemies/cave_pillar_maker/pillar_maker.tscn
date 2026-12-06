@@ -1,0 +1,92 @@
+[gd_scene load_steps=12 format=3 uid="uid://fcgwvvlfuxa2"]
+
+[ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_myfc0"]
+[ext_resource type="Script" uid="uid://0ovrjhqr0tju" path="res://enemies/cave_pillar_maker/pillar_maker.gd" id="2_mv7jv"]
+[ext_resource type="Script" uid="uid://brvabod7pgvjx" path="res://enemies/state_machine/states/following.gd" id="3_koy7k"]
+[ext_resource type="Script" uid="uid://b2ygb5feknhbs" path="res://enemies/state_machine/states/waitforduration.gd" id="4_m2p3q"]
+[ext_resource type="Script" uid="uid://bs742fuix1k2q" path="res://enemies/state_machine/states/action.gd" id="5_v008g"]
+
+[sub_resource type="Shader" id="Shader_mv7jv"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform vec4 flash_color : source_color;
+uniform float flash_value : hint_range(0.0, 1.0, 0.1);
+uniform vec4 color : source_color;
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV);
+	COLOR = mix(color, flash_color, flash_value);
+	COLOR.a = texture_color.a;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_i3bbt"]
+resource_local_to_scene = true
+shader = SubResource("Shader_mv7jv")
+shader_parameter/flash_color = Color(1, 0.8217231, 0.7918184, 1)
+shader_parameter/flash_value = 0.0
+shader_parameter/color = Color(0.67913747, 0, 0.29502362, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k4nxv"]
+resource_local_to_scene = true
+radius = 59.03389
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_koy7k"]
+resource_local_to_scene = true
+radius = 45.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m2p3q"]
+resource_local_to_scene = true
+radius = 59.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v008g"]
+resource_local_to_scene = true
+radius = 900.0
+
+[node name="PillarMaker" instance=ExtResource("1_myfc0")]
+script = ExtResource("2_mv7jv")
+num_of_segments = 4
+dist_betweemn_segments = 150
+
+[node name="Sprite2D" parent="." index="0"]
+material = SubResource("ShaderMaterial_i3bbt")
+
+[node name="TargetCollision" parent="." index="1"]
+shape = SubResource("CircleShape2D_k4nxv")
+
+[node name="CollisionShape2D" parent="ContactArea" index="0"]
+shape = SubResource("CircleShape2D_koy7k")
+
+[node name="Aggro" parent="StateMachine" index="1"]
+next_state = &"Following"
+
+[node name="Following" type="Node" parent="StateMachine" index="5"]
+script = ExtResource("3_koy7k")
+attack_radius = 800
+attack_type = "WaitBA"
+
+[node name="WaitBA" type="Node" parent="StateMachine" index="6"]
+script = ExtResource("4_m2p3q")
+length = 0.7
+next_state = &"Attack"
+
+[node name="Attack" type="Node" parent="StateMachine" index="7"]
+script = ExtResource("5_v008g")
+method_name = &"create_pillars"
+next_state = &"WaitAA"
+
+[node name="WaitAA" type="Node" parent="StateMachine" index="8"]
+script = ExtResource("4_m2p3q")
+length = 2.0
+next_state = &"Aggro"
+
+[node name="CollisionShape2D" parent="SeparationArea" index="0"]
+shape = SubResource("CircleShape2D_m2p3q")
+
+[node name="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_v008g")
+
+[node name="AttackPoints" type="Node2D" parent="." index="11"]
+
+[node name="Marker2D" type="Marker2D" parent="AttackPoints" index="0"]
+position = Vector2(203, 0)
