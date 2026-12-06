@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://b4n7typ40ce4x"]
+[gd_scene load_steps=7 format=3 uid="uid://b4n7typ40ce4x"]
 
 [ext_resource type="PackedScene" uid="uid://cwy68n6esbokv" path="res://enemies/enemy_crawler/CrawlerEnemy.tscn" id="2_ftdp7"]
+[ext_resource type="PackedScene" uid="uid://coovo8js20pq1" path="res://enemies/PatrolArea.tscn" id="3_mn5gw"]
 [ext_resource type="PackedScene" uid="uid://daar65ibeunki" path="res://enemies/cave_frog_guy/cave_frog_guy.tscn" id="4_xe41h"]
 [ext_resource type="PackedScene" uid="uid://066lfxk76g2n" path="res://enemies/cave_rock_spitter/rock_spitter.tscn" id="5_mlecw"]
 [ext_resource type="PackedScene" uid="uid://ujpxv1obysqd" path="res://enemies/cave_frog_guy/cave_big_frog_guy/cave_big_frog_guy.tscn" id="5_mn5gw"]
@@ -80,6 +81,9 @@ position = Vector2(-2637.4558, 4666.999)
 
 [node name="CrawlerEnemy3" parent="Entities" instance=ExtResource("2_ftdp7")]
 position = Vector2(-1000.7334, 4621.429)
+
+[node name="PatrolArea" parent="Entities/CrawlerEnemy3" instance=ExtResource("3_mn5gw")]
+radius = 500.0
 
 [node name="CaveFrogGuy" parent="Entities" instance=ExtResource("4_xe41h")]
 position = Vector2(-4262.7856, 7135.373)

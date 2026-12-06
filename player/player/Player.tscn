@@ -42,7 +42,7 @@ texture = ExtResource("1_xx6xh")
 shape = SubResource("CircleShape2D_ir5ru")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(0.285, 0.285)
+zoom = Vector2(0.065, 0.065)
 position_smoothing_enabled = true
 
 [node name="bow" type="Node2D" parent="."]

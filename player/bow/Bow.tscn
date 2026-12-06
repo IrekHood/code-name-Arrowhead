@@ -30,8 +30,9 @@ func _ready() -> void:
 	Events.change_current_arrow_lodout.connect(_on_arrow_change)
 
 func shoot():
-	$ShootTimer.start()
-	drawing_back = true
+	if $ShootTimer.is_stopped():
+		$ShootTimer.start()
+		drawing_back = true
 	
 func end_draw():
 	if $ShootTimer.is_stopped() and drawing_back:

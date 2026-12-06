@@ -23,12 +23,17 @@ var knockback_alpha = 0
 		_check_health(value)
 		health = value
 
+@onready var patrol_area:PatrolArea = 	find_child("PatrolArea")  # might be null
+
 var target: CharacterBody2D
 
 func _ready() -> void:
 	# gets reference to player and inicialises the state machine
 	player = get_tree().get_first_node_in_group("Player")
+	await get_tree().create_timer(0.1).timeout  # give time for the patrol nav data to load
 	state_machine.init(self)
+
+
 
 func set_target(trg):
 		$NavigationAgent2D.target_position = trg.global_position
@@ -100,3 +105,16 @@ func aggro():
 # Override in subclasses
 func _enemy_process(_delta: float) -> void:
 	pass
+
+func new_patrol_point() -> void:
+	if not patrol_area:
+		$StateMachine.change_state("TotalIdle")
+		return
+
+	var map := get_world_2d().navigation_map
+	# map isn't synced until the first physics frame
+	if NavigationServer2D.map_get_iteration_id(map) == 0:
+		await NavigationServer2D.map_changed
+
+	var p := patrol_area.get_random_point()
+	%NavigationAgent2D.target_position = NavigationServer2D.map_get_closest_point(map, p)

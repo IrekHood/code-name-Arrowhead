@@ -19,20 +19,15 @@ func exit() -> void:
 func update(_delta: float) -> void: pass
 
 func physics_update(delta: float) -> void:
-	if Vector2(actor.player.global_position - actor.global_position).length() <= attack_radius:
-		transitioned.emit(attack_type)
-	elif actor.target:
-		nav.target_position = actor.target.global_position
-		var direction = Vector2(nav.get_next_path_position() - actor.global_position).normalized()
-		actor.desired_velocity = direction * speed
-		actor.apply_movement(delta)
-		
-	elif nav.is_navigation_finished():
-		transitioned.emit("totalidle")
+	if Vector2(nav.target_position - actor.global_position).length() <= attack_radius:
+			transitioned.emit(attack_type)
 	else:
+		if actor.target:
+			nav.target_position = actor.target.global_position
 		var direction = Vector2(nav.get_next_path_position() - actor.global_position).normalized()
 		actor.desired_velocity = direction * speed
 		actor.apply_movement(delta)
+
 			
 
 

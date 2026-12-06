@@ -4,7 +4,6 @@ extends Node2D
 @onready var level_holder = $LevelHolder
 
 func _ready() -> void:
-	print(player, " | ", $HUD/PlayerInterface, " | ", $HUD/PlayerInterface.has_method("update_health"))
 	player.health_changed.connect($HUD/PlayerInterface.update_health)
 	player.health = player.health  # emit once for the initial value
 	load_level("res://levels/caves/LandSpot.tscn")

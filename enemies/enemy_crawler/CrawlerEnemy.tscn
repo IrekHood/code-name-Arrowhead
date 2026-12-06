@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cwy68n6esbokv"]
+[gd_scene load_steps=11 format=3 uid="uid://cwy68n6esbokv"]
 
 [ext_resource type="PackedScene" uid="uid://cdtma6igqsv1d" path="res://enemies/PnchngBag/Enemy.tscn" id="1_rkjfb"]
 [ext_resource type="Script" uid="uid://dgvypv8s1d5sh" path="res://enemies/enemy_crawler/crawler_enemy.gd" id="2_gut8r"]
@@ -38,6 +38,10 @@ radius = 45.0
 resource_local_to_scene = true
 radius = 59.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_fkpel"]
+resource_local_to_scene = true
+radius = 900.0
+
 [node name="CrawlerEnemy" instance=ExtResource("1_rkjfb")]
 script = ExtResource("2_gut8r")
 MAX_HEALTH = 30
@@ -64,3 +68,6 @@ next_state = &"following"
 
 [node name="CollisionShape2D" parent="SeparationArea" index="0"]
 shape = SubResource("CircleShape2D_hhrpm")
+
+[node name="CollisionShape2D" parent="SensingArea" index="0"]
+shape = SubResource("CircleShape2D_fkpel")
