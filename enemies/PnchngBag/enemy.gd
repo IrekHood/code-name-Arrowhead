@@ -46,6 +46,10 @@ func hit(dmg, instagator, strenght=200):
 	if not target:
 		set_target(player)
 		
+	for body:Enemy in $ShoutArea.get_overlapping_bodies():
+		if body.is_in_group("Enemy"):
+			body.set_target(target)
+		
 func _physics_process(delta: float) -> void:
 	for body in %SensingArea.get_overlapping_bodies():
 		if not target and body.is_in_group("Player") and not Globals.has_obstacle(self, global_position, player.global_position, 1):

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cdtma6igqsv1d"]
+[gd_scene load_steps=22 format=3 uid="uid://cdtma6igqsv1d"]
 
 [ext_resource type="Script" uid="uid://jpjcjy2poxmt" path="res://enemies/PnchngBag/enemy.gd" id="1_wqf7u"]
 [ext_resource type="Texture2D" uid="uid://dcgkxfhhnlhsy" path="res://enemies/enemy.png" id="2_iikau"]
@@ -112,7 +112,10 @@ radius = 59.0
 resource_local_to_scene = true
 radius = 900.0
 
-[node name="StaticEnemy" type="CharacterBody2D" groups=["Entity"]]
+[sub_resource type="CircleShape2D" id="CircleShape2D_mjcdx"]
+radius = 1756.4111
+
+[node name="StaticEnemy" type="CharacterBody2D" groups=["Enemy", "Entity"]]
 collision_layer = 8
 script = ExtResource("1_wqf7u")
 
@@ -188,6 +191,14 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SensingArea"]
 shape = SubResource("CircleShape2D_iikau")
 debug_color = Color(0.5176471, 0.5411765, 0.54509807, 0)
+
+[node name="ShoutArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ShoutArea"]
+shape = SubResource("CircleShape2D_mjcdx")
+debug_color = Color(0.67058825, 0, 0.7176471, 0)
 
 [connection signal="body_entered" from="ContactArea" to="." method="_on_contact_area_body_entered"]
 [connection signal="body_entered" from="SensingArea" to="." method="_on_sensing_area_body_entered"]

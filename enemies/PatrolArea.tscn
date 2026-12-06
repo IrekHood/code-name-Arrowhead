@@ -4,4 +4,5 @@
 
 [node name="PatrolArea" type="Node2D"]
 script = ExtResource("1_mxcvw")
+radius = 500.0
 debug_color = Color(0.6969544, 0.5319926, 0.6234005, 0.8)

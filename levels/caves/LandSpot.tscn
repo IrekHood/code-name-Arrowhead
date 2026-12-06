@@ -83,7 +83,6 @@ position = Vector2(-2637.4558, 4666.999)
 position = Vector2(-1000.7334, 4621.429)
 
 [node name="PatrolArea" parent="Entities/CrawlerEnemy3" instance=ExtResource("3_mn5gw")]
-radius = 500.0
 
 [node name="CaveFrogGuy" parent="Entities" instance=ExtResource("4_xe41h")]
 position = Vector2(-4262.7856, 7135.373)
@@ -100,11 +99,17 @@ position = Vector2(1741.0607, 7131.577)
 [node name="RockSpitter3" parent="Entities" instance=ExtResource("5_mlecw")]
 position = Vector2(2777.7778, 5946.758)
 
+[node name="PatrolArea" parent="Entities/RockSpitter3" instance=ExtResource("3_mn5gw")]
+
 [node name="CaveFrogGuy2" parent="Entities" instance=ExtResource("4_xe41h")]
 position = Vector2(4418.298, 5555.615)
 
+[node name="PatrolArea" parent="Entities/CaveFrogGuy2" instance=ExtResource("3_mn5gw")]
+
 [node name="CaveFrogGuy3" parent="Entities" instance=ExtResource("4_xe41h")]
 position = Vector2(3563.8604, 3577.1182)
+
+[node name="PatrolArea" parent="Entities/CaveFrogGuy3" instance=ExtResource("3_mn5gw")]
 
 [node name="CrawlerEnemy6" parent="Entities" instance=ExtResource("2_ftdp7")]
 position = Vector2(2192.9631, 4435.353)
