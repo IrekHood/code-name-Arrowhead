@@ -79,10 +79,7 @@ func _bow_input_handeling():
 	$bow.look_at(get_global_mouse_position())
 	
 	if Input.is_action_just_pressed("shoot"):
-		$bow/Bow.start_draw()
-	
-	if Input.is_action_just_released("shoot"):
-		$bow/Bow.end_draw()
+		$bow/Bow.shoot()
 
 func _calc_input_velocity(delta: float):
 	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN").normalized()

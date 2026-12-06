@@ -158,9 +158,3 @@ polygon = PackedVector2Array(6418.738, 5131.298, 6233.7515, 6005.3037, 6462.8564
 scale = Vector2(1.5, 1.5)
 color = Color(0.23137255, 0.18431373, 0.0627451, 1)
 polygon = PackedVector2Array(7468.982, 4023.0132, 7999.4927, 3588.579, 8755.574, 3546.8066, 9457.353, 4603.651, 9478.238, 5255.302, 9281.907, 4612.0054, 8705.447, 3747.3147, 8049.6196, 3722.2512)
-
-[node name="RockSpitter" parent="." instance=ExtResource("5_mlecw")]
-position = Vector2(-618.01587, 1652.8712)
-
-[node name="CaveFrogGuy" parent="." instance=ExtResource("4_xe41h")]
-position = Vector2(-212.44897, 1841.507)
