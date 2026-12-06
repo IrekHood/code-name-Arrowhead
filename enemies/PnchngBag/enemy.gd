@@ -62,7 +62,6 @@ func _on_contact_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		body.hit(damage, self, knockback_strenght)
 		
-
 func _get_separation_velocity() -> Vector2:
 	var push = Vector2.ZERO
 	for other in $SeparationArea.get_overlapping_bodies():

@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 func _start_dash() -> void:
 	if is_dashing or dash_cooldown_left > 0.0:
 		return
-	var dir = global_position.direction_to(get_global_mouse_position())
+	var dir = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN").normalized()
 	if dir.is_zero_approx():
 		return
 	is_dashing = true
@@ -85,7 +85,7 @@ func _bow_input_handeling():
 		$bow/Bow.end_draw()
 
 func _calc_input_velocity(delta: float):
-	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN")
+	var direction = Input.get_vector("LEFT", "RIGHT", "UP", "DOWN").normalized()
 	if $KnockbackPlayer.is_playing(): # dont move if knockback
 		direction = Vector2.ZERO
 	if direction.is_zero_approx():
